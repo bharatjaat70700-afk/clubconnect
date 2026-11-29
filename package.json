@@ -4,5 +4,5 @@
   "private": true,
   "workspaces": ["frontend", "backend"],
   "scripts": { "dev": "concurrently \"npm run dev -w backend\" \"npm run dev -w frontend\"", "build": "npm run build -w frontend", "start": "npm run start -w backend" },
-  "devDependencies": { "concurrently": "^9.1.2" }
+  "devDependencies": { "concurrently": "^9.1.2", "caniuse-lite": "^1.0.30001829" }
 }
