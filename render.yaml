@@ -2,6 +2,7 @@ services:
   - type: web
     name: clubconnect-api
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm install && npm run seed
     startCommand: npm start
