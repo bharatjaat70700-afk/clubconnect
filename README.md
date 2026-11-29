@@ -26,7 +26,7 @@ For deployment, connect the repository to Netlify (the included `netlify.toml` u
 
 - **Backend on Render:** create a Web Service from this repository with root directory `backend`, build command `npm install`, and start command `npm start`. Add `MONGO_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, and `CLIENT_URL` as environment variables. `GET /api/health` is the health check.
 - **Frontend on Netlify:** import the same repository. The included `netlify.toml` selects `frontend/`, runs `npm run build`, and publishes `dist`. Add `VITE_API_URL` with the deployed backend URL, then redeploy the frontend.
-- After Netlify gives you its public URL, set that exact URL as Render's `CLIENT_URL` and redeploy the backend. Run `npm run seed` from the backend service shell once to add the sample clubs and events.
+- The Render build seeds the sample clubs and events into Atlas. After Netlify gives you its public URL, set that exact URL as Render's `CLIENT_URL` and redeploy the backend.
 
 ## Core API
 
