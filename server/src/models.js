@@ -1,0 +1,8 @@
+import mongoose from 'mongoose';
+const { Schema, model } = mongoose;
+const userSchema = new Schema({ name:{type:String,required:true,trim:true}, email:{type:String,required:true,unique:true,lowercase:true}, password:{type:String,required:true}, role:{type:String,enum:['student','club-head','admin'],default:'student'}, avatar:{type:String,default:''}, refreshTokens:[String] },{timestamps:true});
+const clubSchema = new Schema({ name:{type:String,required:true}, slug:{type:String,unique:true}, category:String, description:String, color:{type:String,default:'#c6f277'}, icon:{type:String,default:'✳'}, members:[{type:Schema.Types.ObjectId,ref:'User'}], head:{type:Schema.Types.ObjectId,ref:'User'} },{timestamps:true});
+const eventSchema = new Schema({ title:{type:String,required:true}, description:String, club:{type:Schema.Types.ObjectId,ref:'Club',required:true}, date:{type:Date,required:true}, category:String, venue:String, seatLimit:{type:Number,required:true}, registrations:[{student:{type:Schema.Types.ObjectId,ref:'User'}, attended:{type:Boolean,default:false}, registeredAt:{type:Date,default:Date.now}}] },{timestamps:true});
+const certificateSchema = new Schema({ code:{type:String,unique:true,index:true}, student:{type:Schema.Types.ObjectId,ref:'User'}, event:{type:Schema.Types.ObjectId,ref:'Event'}, club:{type:Schema.Types.ObjectId,ref:'Club'}, issuedAt:{type:Date,default:Date.now} });
+export const User=model('User',userSchema); export const Club=model('Club',clubSchema); export const Event=model('Event',eventSchema); export const Certificate=model('Certificate',certificateSchema);
+
